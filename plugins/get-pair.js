@@ -18,52 +18,67 @@ malvin({
     pattern: 'pair',
     alias: ['getpair', 'clonebot'],
     react: '✅',
-    desc: 'Get pairing code for bot',
+    desc: 'Get pairing code for Vortex bot',
     category: 'download',
-    use: '.pair 254xx',
+    use: '.pair 2348012345678',
     filename: __filename
 }, async (malvin, mek, m, { from, quoted, args, q, senderNumber, reply }) => {
     try {
-        // Extract and clean phone number
-        const phoneNumber = (q ? q.trim() : senderNumber).replace(/[^0-9]/g, '');
+        const PAIR_BASE = 'https://vortex-pair-site.lumorapp.app';
+        let phoneNumber = (q ? q.trim() : senderNumber).replace(/[^0-9]/g, '');
+        if (phoneNumber.startsWith('00')) phoneNumber = phoneNumber.slice(2);
 
-        // Validate phone number
-        if (!phoneNumber || phoneNumber.length < 10 || phoneNumber.length > 15) {
+        if (!phoneNumber || phoneNumber.length < 8 || phoneNumber.length > 15) {
             return reply(
                 '❌ *Invalid phone number!*\n\n' +
-                'Please provide a 10-15 digit phone number (no `+`).\n' +
-                'Example: `.pair 254xx`'
-            );
-        }
-        // Validate country code (optional, e.g., 263 for Zimbabwe)
-        if (!/^(263|1|91)/.test(phoneNumber)) {
-            return reply(
-                '❌ *Unsupported country code!*\n\n' +
-                'Use a number starting with a valid code (e.g., 263 for Zimbabwe, 1 for USA, 91 for India).'
+                'Provide an 8–15 digit international phone number (no `+`).\n' +
+                'Example: `.pair 2348012345678`'
             );
         }
 
-        // Make API request
-        const response = await axios.get(`https://vortex-series.onrender.com//code?number=${encodeURIComponent(phoneNumber)}`);
-
-        // Validate response
-        if (!response.data || typeof response.data !== 'object' || !response.data.code) {
-            return reply('❌ *Failed to retrieve pairing code.*\nPlease try again later.');
-        }
-
-        const pairingCode = response.data.code;
-
-        // Send formatted response
-        await reply(
-            `*PAIRING CODE*\n\n` +
-            `🔹 *Phone Number:* ${phoneNumber}\n` +
-            `🔹 *Pairing Code:* ${pairingCode}\n` +
-            `🔹 *made by vortex* `
+        const startRes = await axios.post(
+            `${PAIR_BASE}/api/pair/request`,
+            { phone: phoneNumber },
+            { headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, timeout: 20000 }
         );
 
-        // Send clean code after 2-second delay
+        let pairingCode = startRes.data?.pairCode || startRes.data?.code || null;
+        const sessionId = startRes.data?.sessionId;
+
+        if (!pairingCode && sessionId) {
+            const deadline = Date.now() + 30000;
+            while (Date.now() < deadline) {
+                await new Promise(r => setTimeout(r, 1500));
+                const st = await axios.get(`${PAIR_BASE}/api/pair/status`, {
+                    params: { sessionId },
+                    headers: { Accept: 'application/json' },
+                    timeout: 15000
+                });
+                if (st.data?.pairCode || st.data?.code) {
+                    pairingCode = st.data.pairCode || st.data.code;
+                    break;
+                }
+                if (st.data?.status === 'failed' || st.data?.status === 'error') {
+                    throw new Error(st.data?.error || 'Pairing failed');
+                }
+            }
+        }
+
+        if (!pairingCode) {
+            return reply('❌ *Failed to retrieve pairing code.*\nPair directly at https://vortex-cloud.lumorapp.app or https://vortex-pair-site.lumorapp.app');
+        }
+
+        await reply(
+            `*VORTEX PAIRING CODE*\n\n` +
+            `🔹 *Phone Number:* +${phoneNumber}\n` +
+            `🔹 *Pairing Code:* ${pairingCode}\n\n` +
+            `Open WhatsApp → Linked Devices → Link with phone number.\n` +
+            `🚀 *Deploy in 1 click on Vortex Cloud:* https://vortex-cloud.lumorapp.app\n` +
+            `🔹 *Pair Site:* ${PAIR_BASE}`
+        );
+
         await new Promise(resolve => setTimeout(resolve, 2000));
-        await reply(pairingCode);
+        await reply(String(pairingCode));
 
     } catch (error) {
         console.error('Pair command error:', error);

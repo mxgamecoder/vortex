@@ -23,8 +23,10 @@ async (malvin, mek, m, {
 
         const message = `
 *Vortex*
-YouTube: https://youtube.com/@mxgamecoder
+Deploy Cloud: https://vortex-cloud.lumorapp.app
+Pair Site: https://vortex-pair-site.lumorapp.app
 Website: https://lumorapp.app
+YouTube: https://youtube.com/@mxgamecoder
 Contact: wa.me/2349021506036
 Made by mxgamecoder
 `.trim();

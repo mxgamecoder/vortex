@@ -35,8 +35,9 @@
 | **Developer** | [**mxgamecoder**](https://github.com/mxgamecoder) |
 | **Version** | **1.2** |
 | **Release Date** | **22 September 2026** |
+| **Deploy Portal** | [**vortex-cloud.lumorapp.app**](https://vortex-cloud.lumorapp.app) |
 | **Official Website** | [**lumorapp.app**](https://lumorapp.app) |
-| **Pairing Server** | [**vortex-pair-site.lumorapp.name.ng**](https://vortex-pair-site.lumorapp.name.ng/) |
+| **Pairing Server** | [**vortex-pair-site.lumorapp.app**](https://vortex-pair-site.lumorapp.app/) |
 
 **Vortex** is an advanced, ultra-responsive, multi-device WhatsApp userbot built with `@whiskeysockets/baileys`. Designed for speed, security, and effortless automation, Vortex provides over 180 modular plugins spanning AI assistants, media downloaders, group management systems, multimedia conversion tools, and automated privacy features.
 
@@ -106,19 +107,26 @@ Inspect in-depth details of any contact or group participant:
 Follow these 2 straightforward steps to get Vortex up and running:
 
 ### Step 1: Generate Your Pair Code (Get `SESSION_ID`)
-1. Visit the official Vortex pairing portal:
-   👉 **[https://vortex-pair-site.lumorapp.name.ng/](https://vortex-pair-site.lumorapp.name.ng/)**
+1. Open **[Vortex Cloud](https://vortex-cloud.lumorapp.app)** (pair & deploy in one place) or visit the standalone Vortex pairing portal:
+   👉 **[https://vortex-pair-site.lumorapp.app/](https://vortex-pair-site.lumorapp.app/)**
 2. Enter your WhatsApp phone number including your international country code (e.g., `234xxxxxxxxxx`).
 3. Click to receive your 8-digit pairing code.
 4. On your phone, open **WhatsApp > Linked Devices > Link a Device > Link with phone number instead**.
 5. Type the 8-digit code shown on the site.
-6. Once connected, Vortex will send your unique **`SESSION_ID`** to your WhatsApp inbox. Copy this string!
+6. Vortex Cloud captures your **`SESSION_ID`** automatically (or copy the `SESSION_ID` sent to your WhatsApp inbox)!
 
 ---
 
 ### Step 2: Deploy the Bot
 
-#### 🌟 Primary Deployment: Lumor App (Recommended)
+#### ⚡ Option A — Vortex Cloud (Fastest, Recommended)
+1. Go to **[vortex-cloud.lumorapp.app](https://vortex-cloud.lumorapp.app)**.
+2. Sign in or create a free Lumora account directly inside the page.
+3. On **Part 1 (Vortex Series)**, choose **Vortex** (or **Vortex Mini**).
+4. Pair your WhatsApp number right there or paste your `SESSION_ID`.
+5. Choose your bot name, mode (`public`/`private`), and prefix, then click **Deploy Vortex Bot**!
+
+#### 🌟 Option B — Lumor App / Cluvra
 1. Go to **[lumorapp.app](https://lumorapp.app)**.
 2. Sign up or log into your account.
 3. Once logged in, tap on **Cluvra** to initiate deployment.
@@ -152,14 +160,16 @@ You can also deploy Vortex across any of your preferred hosting providers:
 
 ## 🌐 More Information & Official Sites
 
+- **Deploy Portal**: [vortex-cloud.lumorapp.app](https://vortex-cloud.lumorapp.app)
 - **Official Platform**: [lumorapp.app](https://lumorapp.app)
-- **Pairing Portal**: [vortex-pair-site.lumorapp.name.ng](https://vortex-pair-site.lumorapp.name.ng/)
+- **Pairing Portal**: [vortex-pair-site.lumorapp.app](https://vortex-pair-site.lumorapp.app/)
 
 ---
 
 ## 🗂️ Other Projects by mxgamecoder
 
 Check out more projects by the developer:
+- ⚡ **[Vortex Cloud](https://vortex-cloud.lumorapp.app)** — Deploy Vortex bots, custom bots, and websites in seconds.
 - 🚀 **[Lumor App](https://lumorapp.app)** — Cloud management and application platform.
 - ⚡ **[Baton](https://github.com/mxgamecoder/baton)** — High-efficiency WhatsApp automation and developer tooling.
 

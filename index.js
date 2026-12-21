@@ -379,8 +379,8 @@ const upMessage = `
 *┃ ⏳ Uptime : ${uptime}*
 *┃ 👑 Owner  : ${ownername}*
 *┃*
-*┃ 🌐 Visit Lumora*
-*┃ 🔗 https://lumorapp.app*
+*┃ 🚀 Deploy : https://vortex-cloud.lumorapp.app*
+*┃ 🌐 Lumora : https://lumorapp.app*
 *┗━━━━━━━━━━━━━━━━━━⊷*
 > ⚠️ *Report any error to the dev immediately*`;
 

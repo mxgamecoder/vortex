@@ -18,36 +18,21 @@ async (malvin, mek, m, {
         
 
         const message = `
-*STEPS ON HOW TO DEPLOY A WHATSAPP BOT*
-First you need a GitHub account.
-Create one using the link:
-https://github.com/
+*STEPS TO PAIR & DEPLOY VORTEX BOT*
 
-Secondly create a discord account.
-https://discord.com/login
+*Option 1 — Vortex Cloud (Fastest, Recommended):*
+1. Open *https://vortex-cloud.lumorapp.app*
+2. Sign in or create a free Lumora account right on the page
+3. Stay on *Part 1 (Vortex Series)* and select *Vortex* or *Vortex Mini*
+4. Enter your WhatsApp number to pair directly (no switching tabs), or paste an existing \`SESSION_ID\`
+5. Pick a bot name & click *Deploy Vortex Bot*!
 
-Once your done creating and verifying the two account, move over to the next step.
-
-*NEXT STEPS*
-Next step is to fork the bot repository. Click the link
+*Option 2 — Pair Site + Lumora / Any Host:*
+1. Get your \`SESSION_ID\` at *https://vortex-pair-site.lumorapp.app*
+2. Deploy from *https://lumorapp.app* (Cluvra) or any Node.js host using repo:
 https://github.com/mxgamecoder/vortex
 
-Then download the zip file.
-
-Now authorise your discord account then claim coins for 3days, each day u can claim 10 coins.
-
-
-https://bot-hosting.net/?aff=1358062837397852
-
-*NOTE:* Some bot require larger server to process while. (25 coin)
-
-When your done creating a server (25 coin) open the server.
-
-Upload your bot code you have downloaded
-
-Start server Enjoy 😉
-
-*Watch:* tutorial sooon
+*Watch:* tutorial soon
 https://youtube.com/@mxgamecoder
         `.trim();
 

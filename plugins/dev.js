@@ -30,6 +30,7 @@ malvin({
 │ ───────────────
 │ 🧠 Name    : mxgamecoder
 │ 📞 Contact : wa.me/+2349021506036
+│ 🚀 Deploy  : https://vortex-cloud.lumorapp.app
 │ 🌐 Website : https://lumorapp.app
 │ 📺 YouTube : https://youtube.com/@mxgamecoder
 │
