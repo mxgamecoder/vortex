@@ -3,6 +3,7 @@ const config = require("../settings");
 const moment = require("moment-timezone");
 const os = require("os");
 const { runtime } = require("../lib/functions");
+const { getContainerTotalMem } = require("../lib/containerSpecs");
 
 const botStartTime = Date.now();
 const ALIVE_IMG = config.ALIVE_IMAGE || 'https://i.ibb.co/Q7Lv5JBk/zenitsu-agatsuma-3840x2160-24472.png';
@@ -30,7 +31,7 @@ malvin({
   try {
     const uptime = runtime(process.uptime());
     const usedRam = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2);
-    const totalRam = (os.totalmem() / 1024 / 1024).toFixed(2);
+    const totalRam = (getContainerTotalMem() / 1024 / 1024).toFixed(2);
 
     const caption = `
 ╭───〔 vORTEX STATUS 〕───

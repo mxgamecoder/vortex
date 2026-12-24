@@ -23,7 +23,7 @@ async (malvin, mek, m, {
 *Option 1 — Vortex Cloud (Fastest, Recommended):*
 1. Open *https://vortex-cloud.lumorapp.app*
 2. Sign in or create a free Lumora account right on the page
-3. Stay on *Part 1 (Vortex Series)* and select *Vortex* or *Vortex Mini*
+3. Stay on *Vortex Bots* and select *Vortex* or *Vortex Mini*
 4. Enter your WhatsApp number to pair directly (no switching tabs), or paste an existing \`SESSION_ID\`
 5. Pick a bot name & click *Deploy Vortex Bot*!
 

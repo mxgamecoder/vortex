@@ -3,6 +3,7 @@ const moment = require('moment-timezone');
 const { malvin, commands } = require('../malvin');
 const { runtime } = require('../lib/functions');
 const os = require('os');
+const { getContainerTotalMem } = require('../lib/containerSpecs');
 const { getPrefix } = require('../lib/prefix');
 
 // Tiny caps mapping for lowercase letters (same as alive command)
@@ -128,7 +129,7 @@ malvin({
 
     const uptime = runtime(process.uptime());
     const usedRam = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2);
-    const totalRam = (os.totalmem() / 1024 / 1024).toFixed(2);
+    const totalRam = (getContainerTotalMem() / 1024 / 1024).toFixed(2);
 
     let menu = `
 *┏─〔 ${pushname || sender.split("@")[0]} 〕─⊷*
